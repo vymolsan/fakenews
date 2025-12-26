@@ -1,0 +1,1257 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Cambodia Fake News Detector - AI-powered platform to identify and verify news authenticity about Cambodia-Thailand conflicts and regional issues">
+    <meta name="keywords" content="fake news, Cambodia, Thailand, AI detection, news verification, fact checking">
+    <title>TruthGuard Cambodia - AI-Powered Fake News Detection</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <!-- Loading Screen -->
+    <div id="loading-screen" class="loading-screen">
+        <div class="loader">
+            <div class="loader-ring"></div>
+            <div class="loader-ring"></div>
+            <div class="loader-ring"></div>
+            <i class="fas fa-shield-halved loader-icon"></i>
+        </div>
+        <p class="loader-text">Initializing TruthGuard...</p>
+    </div>
+
+    <!-- Login Modal -->
+    <div id="login-modal" class="modal">
+        <div class="modal-overlay"></div>
+        <div class="modal-content glass-card">
+            <button class="modal-close" id="close-login"><i class="fas fa-times"></i></button>
+            <div class="login-header">
+                <div class="login-icon">
+                    <i class="fas fa-user-shield"></i>
+                </div>
+                <h2>Welcome Back</h2>
+                <p>Sign in to access all features</p>
+            </div>
+            <form id="login-form">
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <div class="input-wrapper">
+                        <i class="fas fa-envelope"></i>
+                        <input type="email" id="email" name="email" placeholder="Enter your email" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <div class="input-wrapper">
+                        <i class="fas fa-lock"></i>
+                        <input type="password" id="password" name="password" placeholder="Enter your password" required>
+                        <button type="button" class="toggle-password">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="form-options">
+                    <label class="checkbox-wrapper">
+                        <input type="checkbox" id="remember">
+                        <span class="checkmark"></span>
+                        Remember me
+                    </label>
+                    <a href="#" class="forgot-link">Forgot Password?</a>
+                </div>
+                <button type="submit" class="btn btn-primary btn-full">
+                    <span>Sign In</span>
+                    <i class="fas fa-arrow-right"></i>
+                </button>
+            </form>
+            <div class="login-divider">
+                <span>or continue with</span>
+            </div>
+            <div class="social-login">
+                <button class="btn-social google">
+                    <i class="fab fa-google"></i>
+                </button>
+                <button class="btn-social facebook">
+                    <i class="fab fa-facebook-f"></i>
+                </button>
+                <button class="btn-social telegram">
+                    <i class="fab fa-telegram-plane"></i>
+                </button>
+            </div>
+            <p class="signup-link">Don't have an account? <a href="#" id="show-signup">Sign Up</a></p>
+        </div>
+    </div>
+
+    <!-- Signup Modal -->
+    <div id="signup-modal" class="modal">
+        <div class="modal-overlay"></div>
+        <div class="modal-content glass-card">
+            <button class="modal-close" id="close-signup"><i class="fas fa-times"></i></button>
+            <div class="login-header">
+                <div class="login-icon signup-icon">
+                    <i class="fas fa-user-plus"></i>
+                </div>
+                <h2>Create Account</h2>
+                <p>Join TruthGuard community</p>
+            </div>
+            <form id="signup-form">
+                <div class="form-group">
+                    <label for="signup-name">Full Name</label>
+                    <div class="input-wrapper">
+                        <i class="fas fa-user"></i>
+                        <input type="text" id="signup-name" name="name" placeholder="Enter your full name" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="signup-email">Email Address</label>
+                    <div class="input-wrapper">
+                        <i class="fas fa-envelope"></i>
+                        <input type="email" id="signup-email" name="email" placeholder="Enter your email" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="signup-password">Password</label>
+                    <div class="input-wrapper">
+                        <i class="fas fa-lock"></i>
+                        <input type="password" id="signup-password" name="password" placeholder="Create a password"
+                            required>
+                        <button type="button" class="toggle-password">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="form-options">
+                    <label class="checkbox-wrapper">
+                        <input type="checkbox" id="terms" required>
+                        <span class="checkmark"></span>
+                        I agree to the <a href="#">Terms & Conditions</a>
+                    </label>
+                </div>
+                <button type="submit" class="btn btn-primary btn-full">
+                    <span>Create Account</span>
+                    <i class="fas fa-arrow-right"></i>
+                </button>
+            </form>
+            <p class="signup-link">Already have an account? <a href="#" id="show-login">Sign In</a></p>
+        </div>
+    </div>
+
+    <!-- User Dashboard (Hidden by default, shown after login) -->
+    <div id="dashboard" class="dashboard hidden">
+        <div class="dashboard-overlay"></div>
+        <div class="dashboard-container">
+            <div class="dashboard-header">
+                <div class="dashboard-user-info">
+                    <div class="user-avatar">
+                        <img src="https://ui-avatars.com/api/?name=User&background=6366f1&color=fff&size=80"
+                            alt="User Avatar" id="dashboard-avatar">
+                        <span class="online-status"></span>
+                    </div>
+                    <div class="user-details">
+                        <h2 id="dashboard-username">Welcome, User!</h2>
+                        <p id="dashboard-email">user@example.com</p>
+                        <span class="member-badge"><i class="fas fa-star"></i> TruthGuard Member</span>
+                    </div>
+                </div>
+                <button class="dashboard-close" id="close-dashboard">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+
+            <div class="dashboard-content">
+                <!-- Stats Cards -->
+                <div class="dashboard-stats">
+                    <div class="dash-stat-card">
+                        <div class="dash-stat-icon verified">
+                            <i class="fas fa-search"></i>
+                        </div>
+                        <div class="dash-stat-info">
+                            <span class="dash-stat-number">24</span>
+                            <span class="dash-stat-label">Verifications Made</span>
+                        </div>
+                    </div>
+                    <div class="dash-stat-card">
+                        <div class="dash-stat-icon fake">
+                            <i class="fas fa-flag"></i>
+                        </div>
+                        <div class="dash-stat-info">
+                            <span class="dash-stat-number">8</span>
+                            <span class="dash-stat-label">Reports Submitted</span>
+                        </div>
+                    </div>
+                    <div class="dash-stat-card">
+                        <div class="dash-stat-icon pending">
+                            <i class="fas fa-trophy"></i>
+                        </div>
+                        <div class="dash-stat-info">
+                            <span class="dash-stat-number">156</span>
+                            <span class="dash-stat-label">Trust Score</span>
+                        </div>
+                    </div>
+                    <div class="dash-stat-card">
+                        <div class="dash-stat-icon success">
+                            <i class="fas fa-check-double"></i>
+                        </div>
+                        <div class="dash-stat-info">
+                            <span class="dash-stat-number">5</span>
+                            <span class="dash-stat-label">Fake News Caught</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dashboard-grid">
+                    <!-- Quick Actions -->
+                    <div class="dashboard-section quick-actions-section">
+                        <h3><i class="fas fa-bolt"></i> Quick Actions</h3>
+                        <div class="quick-actions">
+                            <a href="#verify" class="quick-action-btn" onclick="closeDashboard()">
+                                <i class="fas fa-search"></i>
+                                <span>Verify News</span>
+                            </a>
+                            <a href="#report" class="quick-action-btn" onclick="closeDashboard()">
+                                <i class="fas fa-flag"></i>
+                                <span>Report Fake</span>
+                            </a>
+                            <a href="#news" class="quick-action-btn" onclick="closeDashboard()">
+                                <i class="fas fa-newspaper"></i>
+                                <span>Browse News</span>
+                            </a>
+                            <button class="quick-action-btn" id="share-invite-btn">
+                                <i class="fas fa-share-alt"></i>
+                                <span>Invite Friends</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Recent Verification History -->
+                    <div class="dashboard-section history-section">
+                        <h3><i class="fas fa-history"></i> Recent Verification History</h3>
+                        <div class="history-list">
+                            <div class="history-item">
+                                <div class="history-status verified">
+                                    <i class="fas fa-check-circle"></i>
+                                </div>
+                                <div class="history-info">
+                                    <span class="history-title">Trade agreement between Cambodia-Thailand...</span>
+                                    <span class="history-meta"><i class="fas fa-clock"></i> 2 hours ago • Verified
+                                        True</span>
+                                </div>
+                                <span class="history-score verified">96%</span>
+                            </div>
+                            <div class="history-item">
+                                <div class="history-status fake">
+                                    <i class="fas fa-times-circle"></i>
+                                </div>
+                                <div class="history-info">
+                                    <span class="history-title">Military buildup at border claims...</span>
+                                    <span class="history-meta"><i class="fas fa-clock"></i> 5 hours ago • Fake
+                                        News</span>
+                                </div>
+                                <span class="history-score fake">89%</span>
+                            </div>
+                            <div class="history-item">
+                                <div class="history-status verified">
+                                    <i class="fas fa-check-circle"></i>
+                                </div>
+                                <div class="history-info">
+                                    <span class="history-title">UNESCO temple sovereignty statement...</span>
+                                    <span class="history-meta"><i class="fas fa-clock"></i> 1 day ago • Verified
+                                        True</span>
+                                </div>
+                                <span class="history-score verified">99%</span>
+                            </div>
+                            <div class="history-item">
+                                <div class="history-status fake">
+                                    <i class="fas fa-times-circle"></i>
+                                </div>
+                                <div class="history-info">
+                                    <span class="history-title">Viral photo claiming border incident...</span>
+                                    <span class="history-meta"><i class="fas fa-clock"></i> 2 days ago • Fake
+                                        News</span>
+                                </div>
+                                <span class="history-score fake">94%</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Account Settings -->
+                    <div class="dashboard-section settings-section">
+                        <h3><i class="fas fa-cog"></i> Account Settings</h3>
+                        <div class="settings-list">
+                            <div class="setting-item">
+                                <div class="setting-info">
+                                    <i class="fas fa-bell"></i>
+                                    <span>Email Notifications</span>
+                                </div>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" checked>
+                                    <span class="toggle-slider"></span>
+                                </label>
+                            </div>
+                            <div class="setting-item">
+                                <div class="setting-info">
+                                    <i class="fas fa-moon"></i>
+                                    <span>Dark Mode</span>
+                                </div>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" checked>
+                                    <span class="toggle-slider"></span>
+                                </label>
+                            </div>
+                            <div class="setting-item">
+                                <div class="setting-info">
+                                    <i class="fas fa-shield-alt"></i>
+                                    <span>Two-Factor Auth</span>
+                                </div>
+                                <label class="toggle-switch">
+                                    <input type="checkbox">
+                                    <span class="toggle-slider"></span>
+                                </label>
+                            </div>
+                            <div class="setting-item">
+                                <div class="setting-info">
+                                    <i class="fas fa-globe"></i>
+                                    <span>Public Profile</span>
+                                </div>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" checked>
+                                    <span class="toggle-slider"></span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Achievements -->
+                    <div class="dashboard-section achievements-section">
+                        <h3><i class="fas fa-award"></i> Achievements</h3>
+                        <div class="achievements-grid">
+                            <div class="achievement unlocked">
+                                <div class="achievement-icon">
+                                    <i class="fas fa-seedling"></i>
+                                </div>
+                                <span>Beginner</span>
+                            </div>
+                            <div class="achievement unlocked">
+                                <div class="achievement-icon">
+                                    <i class="fas fa-search"></i>
+                                </div>
+                                <span>First Check</span>
+                            </div>
+                            <div class="achievement unlocked">
+                                <div class="achievement-icon">
+                                    <i class="fas fa-flag"></i>
+                                </div>
+                                <span>Reporter</span>
+                            </div>
+                            <div class="achievement locked">
+                                <div class="achievement-icon">
+                                    <i class="fas fa-fire"></i>
+                                </div>
+                                <span>On Fire</span>
+                            </div>
+                            <div class="achievement locked">
+                                <div class="achievement-icon">
+                                    <i class="fas fa-crown"></i>
+                                </div>
+                                <span>Expert</span>
+                            </div>
+                            <div class="achievement locked">
+                                <div class="achievement-icon">
+                                    <i class="fas fa-gem"></i>
+                                </div>
+                                <span>Legend</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Dashboard Footer Actions -->
+                <div class="dashboard-actions">
+                    <button class="btn btn-outline" id="edit-profile-btn">
+                        <i class="fas fa-user-edit"></i>
+                        Edit Profile
+                    </button>
+                    <button class="btn btn-danger" id="logout-btn">
+                        <i class="fas fa-sign-out-alt"></i>
+                        Logout
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Edit Profile Modal -->
+    <div id="edit-profile-modal" class="modal">
+        <div class="modal-overlay"></div>
+        <div class="modal-content glass-card edit-profile-modal">
+            <button class="modal-close" id="close-edit-profile"><i class="fas fa-times"></i></button>
+            <div class="login-header">
+                <div class="login-icon">
+                    <i class="fas fa-user-edit"></i>
+                </div>
+                <h2>Edit Profile</h2>
+                <p>Update your account information</p>
+            </div>
+            <form id="edit-profile-form">
+                <div class="form-group">
+                    <label for="edit-name">Full Name</label>
+                    <div class="input-wrapper">
+                        <i class="fas fa-user"></i>
+                        <input type="text" id="edit-name" name="name" placeholder="Enter your full name" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="edit-email">Email Address</label>
+                    <div class="input-wrapper">
+                        <i class="fas fa-envelope"></i>
+                        <input type="email" id="edit-email" name="email" placeholder="Enter your email" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="edit-current-password">Current Password (to confirm changes)</label>
+                    <div class="input-wrapper">
+                        <i class="fas fa-lock"></i>
+                        <input type="password" id="edit-current-password" name="current-password"
+                            placeholder="Enter current password">
+                        <button type="button" class="toggle-password">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="edit-new-password">New Password (optional)</label>
+                    <div class="input-wrapper">
+                        <i class="fas fa-key"></i>
+                        <input type="password" id="edit-new-password" name="new-password"
+                            placeholder="Enter new password (leave blank to keep current)">
+                        <button type="button" class="toggle-password">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="edit-profile-buttons">
+                    <button type="button" class="btn btn-outline" id="cancel-edit-profile">
+                        <i class="fas fa-times"></i>
+                        Cancel
+                    </button>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-save"></i>
+                        Save Changes
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="#" class="nav-logo">
+                <i class="fas fa-shield-halved"></i>
+                <span>TruthGuard</span>
+            </a>
+            <ul class="nav-menu" id="nav-menu">
+                <li><a href="#home" class="nav-link active">Home</a></li>
+                <li><a href="#news" class="nav-link">News</a></li>
+                <li><a href="#verify" class="nav-link">AI Verify</a></li>
+                <li><a href="#report" class="nav-link">Report Fake</a></li>
+                <li><a href="#about" class="nav-link">About</a></li>
+            </ul>
+            <div class="nav-actions">
+                <button class="btn btn-outline" id="login-btn">
+                    <i class="fas fa-sign-in-alt"></i>
+                    <span>Login</span>
+                </button>
+                <button class="hamburger" id="hamburger">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-bg">
+            <div class="floating-shapes">
+                <div class="shape shape-1"></div>
+                <div class="shape shape-2"></div>
+                <div class="shape shape-3"></div>
+                <div class="shape shape-4"></div>
+            </div>
+        </div>
+        <div class="container hero-content">
+            <div class="hero-text">
+                <span class="hero-badge">
+                    <i class="fas fa-robot"></i> AI-Powered Detection
+                </span>
+                <h1 class="hero-title">
+                    Detect <span class="gradient-text">Fake News</span> in Cambodia with AI
+                </h1>
+                <p class="hero-description">
+                    Advanced artificial intelligence platform designed to identify, verify, and combat misinformation
+                    about Cambodia-Thailand relations and regional conflicts.
+                </p>
+                <div class="hero-stats">
+                    <div class="stat">
+                        <span class="stat-number" data-target="15420">0</span>
+                        <span class="stat-label">News Analyzed</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-number" data-target="3847">0</span>
+                        <span class="stat-label">Fake Detected</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-number" data-target="98">0</span>
+                        <span class="stat-label">% Accuracy</span>
+                    </div>
+                </div>
+                <div class="hero-buttons">
+                    <a href="#verify" class="btn btn-primary btn-lg">
+                        <i class="fas fa-search"></i>
+                        Verify News Now
+                    </a>
+                    <a href="#about" class="btn btn-glass btn-lg">
+                        <i class="fas fa-play-circle"></i>
+                        Learn How It Works
+                    </a>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="hero-card main-card">
+                    <div class="card-header">
+                        <div class="status-indicator verified">
+                            <i class="fas fa-check-circle"></i>
+                            <span>VERIFIED</span>
+                        </div>
+                    </div>
+                    <div class="card-image">
+                        <img src="https://images.unsplash.com/photo-1585829365295-ab7cd400c167?w=400&h=250&fit=crop"
+                            alt="News verification">
+                    </div>
+                    <div class="card-content">
+                        <h4>Breaking: Regional Trade Agreement</h4>
+                        <p>Cambodia and Thailand strengthen economic ties...</p>
+                        <div class="confidence-bar">
+                            <span>Confidence: 94%</span>
+                            <div class="bar">
+                                <div class="fill" style="width: 94%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="hero-card floating-card fake-card">
+                    <div class="status-indicator fake">
+                        <i class="fas fa-times-circle"></i>
+                        <span>FAKE</span>
+                    </div>
+                    <p>Misleading border claims...</p>
+                    <span class="confidence">87% Fake</span>
+                </div>
+                <div class="hero-card floating-card ai-card">
+                    <i class="fas fa-brain"></i>
+                    <span>AI Analyzing...</span>
+                    <div class="pulse-ring"></div>
+                </div>
+            </div>
+        </div>
+        <div class="scroll-indicator">
+            <i class="fas fa-chevron-down"></i>
+        </div>
+    </section>
+
+    <!-- Latest News Section -->
+    <section id="news" class="news-section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-badge">Latest Updates</span>
+                <h2 class="section-title">Cambodia-Thailand News <span class="gradient-text">Analysis</span></h2>
+                <p class="section-description">Real-time AI verification of news related to Cambodia-Thailand relations
+                    and regional conflicts</p>
+            </div>
+
+            <div class="news-filter">
+                <button class="filter-btn active" data-filter="all">All News</button>
+                <button class="filter-btn" data-filter="verified">Verified</button>
+                <button class="filter-btn" data-filter="fake">Fake News</button>
+                <button class="filter-btn" data-filter="pending">Under Review</button>
+            </div>
+
+            <div class="news-grid">
+                <!-- News Card 1 -->
+                <article class="news-card" data-status="verified">
+                    <div class="news-image">
+                        <img src="https://images.unsplash.com/photo-1504711434969-e33886168f5c?w=400&h=250&fit=crop"
+                            alt="News Image">
+                        <div class="news-badge verified">
+                            <i class="fas fa-check-circle"></i> Verified
+                        </div>
+                    </div>
+                    <div class="news-content">
+                        <div class="news-meta">
+                            <span class="category">Border Relations</span>
+                            <span class="date"><i class="fas fa-clock"></i> 2 hours ago</span>
+                        </div>
+                        <h3>Cambodia-Thailand Joint Committee Announces New Border Crossing Improvements</h3>
+                        <p>Both nations agree on infrastructure upgrades at key checkpoints to enhance trade and tourism
+                            flow...</p>
+                        <div class="news-footer">
+                            <div class="source">
+                                <img src="https://ui-avatars.com/api/?name=KN&background=6366f1&color=fff&size=32"
+                                    alt="Source">
+                                <span>Khmer News</span>
+                            </div>
+                            <div class="ai-score">
+                                <span class="score-label">AI Confidence</span>
+                                <span class="score-value verified">96%</span>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- News Card 2 -->
+                <article class="news-card" data-status="fake">
+                    <div class="news-image">
+                        <img src="https://images.unsplash.com/photo-1495020689067-958852a7765e?w=400&h=250&fit=crop"
+                            alt="News Image">
+                        <div class="news-badge fake">
+                            <i class="fas fa-times-circle"></i> Fake News
+                        </div>
+                    </div>
+                    <div class="news-content">
+                        <div class="news-meta">
+                            <span class="category">Territory Dispute</span>
+                            <span class="date"><i class="fas fa-clock"></i> 5 hours ago</span>
+                        </div>
+                        <h3>FAKE: Thailand Claims Ownership of Preah Vihear Temple Region</h3>
+                        <p>AI detected multiple factual errors and manipulated quotes in this viral social media post...
+                        </p>
+                        <div class="news-footer">
+                            <div class="source">
+                                <img src="https://ui-avatars.com/api/?name=UN&background=ef4444&color=fff&size=32"
+                                    alt="Source">
+                                <span>Unknown Source</span>
+                            </div>
+                            <div class="ai-score">
+                                <span class="score-label">Fake Probability</span>
+                                <span class="score-value fake">89%</span>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- News Card 3 -->
+                <article class="news-card" data-status="verified">
+                    <div class="news-image">
+                        <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=400&h=250&fit=crop"
+                            alt="Temple">
+                        <div class="news-badge verified">
+                            <i class="fas fa-check-circle"></i> Verified
+                        </div>
+                    </div>
+                    <div class="news-content">
+                        <div class="news-meta">
+                            <span class="category">Cultural Heritage</span>
+                            <span class="date"><i class="fas fa-clock"></i> 1 day ago</span>
+                        </div>
+                        <h3>UNESCO Reaffirms Cambodia's Sovereignty Over Preah Vihear Temple</h3>
+                        <p>The international body maintains its 1962 ruling, citing historical and legal precedents...
+                        </p>
+                        <div class="news-footer">
+                            <div class="source">
+                                <img src="https://ui-avatars.com/api/?name=UN&background=10b981&color=fff&size=32"
+                                    alt="Source">
+                                <span>UNESCO Official</span>
+                            </div>
+                            <div class="ai-score">
+                                <span class="score-label">AI Confidence</span>
+                                <span class="score-value verified">99%</span>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- News Card 4 -->
+                <article class="news-card" data-status="pending">
+                    <div class="news-image">
+                        <img src="https://images.unsplash.com/photo-1504711434969-e33886168f5c?w=400&h=250&fit=crop"
+                            alt="News">
+                        <div class="news-badge pending">
+                            <i class="fas fa-hourglass-half"></i> Reviewing
+                        </div>
+                    </div>
+                    <div class="news-content">
+                        <div class="news-meta">
+                            <span class="category">Economic News</span>
+                            <span class="date"><i class="fas fa-clock"></i> 3 hours ago</span>
+                        </div>
+                        <h3>Reports of New Trade Sanctions Between Nations Under Investigation</h3>
+                        <p>Our AI is currently analyzing sources and cross-referencing official statements...</p>
+                        <div class="news-footer">
+                            <div class="source">
+                                <img src="https://ui-avatars.com/api/?name=RN&background=f59e0b&color=fff&size=32"
+                                    alt="Source">
+                                <span>Regional News</span>
+                            </div>
+                            <div class="ai-score">
+                                <span class="score-label">Status</span>
+                                <span class="score-value pending">Analyzing...</span>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- News Card 5 -->
+                <article class="news-card" data-status="fake">
+                    <div class="news-image">
+                        <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=400&h=250&fit=crop"
+                            alt="News">
+                        <div class="news-badge fake">
+                            <i class="fas fa-times-circle"></i> Fake News
+                        </div>
+                    </div>
+                    <div class="news-content">
+                        <div class="news-meta">
+                            <span class="category">Military</span>
+                            <span class="date"><i class="fas fa-clock"></i> 6 hours ago</span>
+                        </div>
+                        <h3>DEBUNKED: Viral Post About Military Buildup at Border</h3>
+                        <p>AI analysis reveals images are from 2011 and have been digitally altered...</p>
+                        <div class="news-footer">
+                            <div class="source">
+                                <img src="https://ui-avatars.com/api/?name=FB&background=ef4444&color=fff&size=32"
+                                    alt="Source">
+                                <span>Facebook Post</span>
+                            </div>
+                            <div class="ai-score">
+                                <span class="score-label">Fake Probability</span>
+                                <span class="score-value fake">95%</span>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- News Card 6 -->
+                <article class="news-card" data-status="verified">
+                    <div class="news-image">
+                        <img src="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?w=400&h=250&fit=crop"
+                            alt="Diplomacy">
+                        <div class="news-badge verified">
+                            <i class="fas fa-check-circle"></i> Verified
+                        </div>
+                    </div>
+                    <div class="news-content">
+                        <div class="news-meta">
+                            <span class="category">Diplomacy</span>
+                            <span class="date"><i class="fas fa-clock"></i> 12 hours ago</span>
+                        </div>
+                        <h3>ASEAN Summit: Cambodia and Thailand Leaders Meet for Bilateral Talks</h3>
+                        <p>Historic meeting focuses on regional cooperation and conflict resolution mechanisms...</p>
+                        <div class="news-footer">
+                            <div class="source">
+                                <img src="https://ui-avatars.com/api/?name=AP&background=10b981&color=fff&size=32"
+                                    alt="Source">
+                                <span>ASEAN Press</span>
+                            </div>
+                            <div class="ai-score">
+                                <span class="score-label">AI Confidence</span>
+                                <span class="score-value verified">97%</span>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+            </div>
+
+            <div class="load-more">
+                <button class="btn btn-outline btn-lg">
+                    <i class="fas fa-sync-alt"></i>
+                    Load More News
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- AI Verification Section -->
+    <section id="verify" class="verify-section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-badge">AI Technology</span>
+                <h2 class="section-title">Verify News with <span class="gradient-text">AI Detection</span></h2>
+                <p class="section-description">Paste any news article, URL, or text to instantly check its authenticity
+                    using our advanced AI algorithms</p>
+            </div>
+
+            <div class="verify-container">
+                <div class="verify-input-section">
+                    <div class="verify-card glass-card">
+                        <div class="verify-tabs">
+                            <button class="verify-tab active" data-tab="text">
+                                <i class="fas fa-file-alt"></i> Text
+                            </button>
+                            <button class="verify-tab" data-tab="url">
+                                <i class="fas fa-link"></i> URL
+                            </button>
+                            <button class="verify-tab" data-tab="image">
+                                <i class="fas fa-image"></i> Image
+                            </button>
+                        </div>
+
+                        <div class="verify-content">
+                            <div class="tab-content active" id="text-tab">
+                                <textarea id="verify-text"
+                                    placeholder="Paste news article text here for AI verification..."></textarea>
+                            </div>
+                            <div class="tab-content" id="url-tab">
+                                <div class="url-input">
+                                    <i class="fas fa-globe"></i>
+                                    <input type="url" id="verify-url" placeholder="Enter news article URL...">
+                                </div>
+                            </div>
+                            <div class="tab-content" id="image-tab">
+                                <div class="image-upload" id="image-dropzone">
+                                    <i class="fas fa-cloud-upload-alt"></i>
+                                    <p>Drag & drop an image or click to upload</p>
+                                    <span>Supports: JPG, PNG, WebP (Max 10MB)</span>
+                                    <input type="file" id="image-input" accept="image/*" hidden>
+                                </div>
+                            </div>
+                        </div>
+
+                        <button class="btn btn-primary btn-full btn-verify" id="verify-btn">
+                            <i class="fas fa-brain"></i>
+                            <span>Analyze with AI</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="verify-result-section" id="result-section">
+                    <div class="result-card glass-card">
+                        <div class="result-header">
+                            <h3>Analysis Results</h3>
+                            <div class="result-status" id="result-status">
+                                <i class="fas fa-spinner fa-spin"></i>
+                                <span>Waiting for input...</span>
+                            </div>
+                        </div>
+
+                        <div class="result-content" id="result-content">
+                            <div class="result-placeholder">
+                                <i class="fas fa-search"></i>
+                                <p>Enter text, URL, or upload an image to start AI verification</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- How AI Works -->
+            <div class="ai-process">
+                <h3 class="process-title">How Our AI Detects Fake News</h3>
+                <div class="process-steps">
+                    <div class="process-step">
+                        <div class="step-icon">
+                            <i class="fas fa-database"></i>
+                        </div>
+                        <h4>Data Collection</h4>
+                        <p>AI scans content and extracts key claims, sources, and metadata</p>
+                    </div>
+                    <div class="process-arrow"><i class="fas fa-arrow-right"></i></div>
+                    <div class="process-step">
+                        <div class="step-icon">
+                            <i class="fas fa-search-plus"></i>
+                        </div>
+                        <h4>Source Verification</h4>
+                        <p>Cross-references with trusted news outlets and fact-check databases</p>
+                    </div>
+                    <div class="process-arrow"><i class="fas fa-arrow-right"></i></div>
+                    <div class="process-step">
+                        <div class="step-icon">
+                            <i class="fas fa-brain"></i>
+                        </div>
+                        <h4>Neural Analysis</h4>
+                        <p>Deep learning models analyze writing patterns and emotional manipulation</p>
+                    </div>
+                    <div class="process-arrow"><i class="fas fa-arrow-right"></i></div>
+                    <div class="process-step">
+                        <div class="step-icon">
+                            <i class="fas fa-check-double"></i>
+                        </div>
+                        <h4>Verdict</h4>
+                        <p>Generates confidence score with detailed explanation of findings</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Report Fake News Section -->
+    <section id="report" class="report-section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-badge">Community Action</span>
+                <h2 class="section-title">Report & Mark <span class="gradient-text">Fake News</span></h2>
+                <p class="section-description">Help protect Cambodia's information space by reporting suspicious news
+                    articles. Your contribution helps train our AI and protect others.</p>
+            </div>
+
+            <div class="report-container">
+                <div class="report-form-section">
+                    <form class="report-form glass-card" id="report-form">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="report-title">News Title/Headline</label>
+                                <div class="input-wrapper">
+                                    <i class="fas fa-heading"></i>
+                                    <input type="text" id="report-title"
+                                        placeholder="Enter the headline of suspicious news" required>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="report-source">Source URL or Platform</label>
+                                <div class="input-wrapper">
+                                    <i class="fas fa-link"></i>
+                                    <input type="text" id="report-source" placeholder="Where did you see this news?"
+                                        required>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="report-category">Category</label>
+                                <div class="select-wrapper">
+                                    <i class="fas fa-tag"></i>
+                                    <select id="report-category" required>
+                                        <option value="">Select category</option>
+                                        <option value="border">Border Dispute</option>
+                                        <option value="politics">Political Claims</option>
+                                        <option value="military">Military/Security</option>
+                                        <option value="economic">Economic News</option>
+                                        <option value="cultural">Cultural Heritage</option>
+                                        <option value="social">Social Media Viral</option>
+                                        <option value="other">Other</option>
+                                    </select>
+                                    <i class="fas fa-chevron-down select-arrow"></i>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="report-description">Why do you think it's fake?</label>
+                                <textarea id="report-description"
+                                    placeholder="Describe any inconsistencies, false claims, or suspicious elements you noticed..."
+                                    rows="4" required></textarea>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Upload Evidence (Optional)</label>
+                                <div class="file-upload">
+                                    <i class="fas fa-paperclip"></i>
+                                    <span>Attach screenshots or files</span>
+                                    <input type="file" id="report-files" multiple>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <label class="checkbox-wrapper">
+                                <input type="checkbox" id="report-anonymous">
+                                <span class="checkmark"></span>
+                                Submit anonymously
+                            </label>
+                        </div>
+
+                        <button type="submit" class="btn btn-danger btn-full">
+                            <i class="fas fa-flag"></i>
+                            <span>Submit Report</span>
+                        </button>
+                    </form>
+                </div>
+
+                <div class="report-stats-section">
+                    <div class="report-stat-card glass-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-flag"></i>
+                        </div>
+                        <div class="stat-info">
+                            <span class="stat-number" data-target="2847">0</span>
+                            <span class="stat-label">Reports Submitted</span>
+                        </div>
+                    </div>
+
+                    <div class="report-stat-card glass-card">
+                        <div class="stat-icon verified">
+                            <i class="fas fa-check-circle"></i>
+                        </div>
+                        <div class="stat-info">
+                            <span class="stat-number" data-target="1923">0</span>
+                            <span class="stat-label">Confirmed Fake</span>
+                        </div>
+                    </div>
+
+                    <div class="report-stat-card glass-card">
+                        <div class="stat-icon pending">
+                            <i class="fas fa-hourglass-half"></i>
+                        </div>
+                        <div class="stat-info">
+                            <span class="stat-number" data-target="456">0</span>
+                            <span class="stat-label">Under Review</span>
+                        </div>
+                    </div>
+
+                    <div class="recent-reports glass-card">
+                        <h4>Recent Reports</h4>
+                        <div class="report-list">
+                            <div class="report-item">
+                                <div class="report-icon fake">
+                                    <i class="fas fa-times-circle"></i>
+                                </div>
+                                <div class="report-info">
+                                    <span class="report-title">False military movement claims</span>
+                                    <span class="report-time">Confirmed fake • 2h ago</span>
+                                </div>
+                            </div>
+                            <div class="report-item">
+                                <div class="report-icon pending">
+                                    <i class="fas fa-hourglass-half"></i>
+                                </div>
+                                <div class="report-info">
+                                    <span class="report-title">Viral temple dispute video</span>
+                                    <span class="report-time">Under review • 4h ago</span>
+                                </div>
+                            </div>
+                            <div class="report-item">
+                                <div class="report-icon fake">
+                                    <i class="fas fa-times-circle"></i>
+                                </div>
+                                <div class="report-info">
+                                    <span class="report-title">Manipulated border photo</span>
+                                    <span class="report-time">Confirmed fake • 6h ago</span>
+                                </div>
+                            </div>
+                            <div class="report-item">
+                                <div class="report-icon verified">
+                                    <i class="fas fa-check-circle"></i>
+                                </div>
+                                <div class="report-info">
+                                    <span class="report-title">Trade agreement report</span>
+                                    <span class="report-time">Verified true • 8h ago</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- AI Problems Section -->
+    <section class="ai-problems-section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-badge">Understanding Limitations</span>
+                <h2 class="section-title">What Can Go <span class="gradient-text">Wrong with AI?</span></h2>
+                <p class="section-description">While AI is powerful, it's important to understand its limitations in
+                    fake news detection</p>
+            </div>
+
+            <div class="problems-grid">
+                <div class="problem-card glass-card">
+                    <div class="problem-icon">
+                        <i class="fas fa-exclamation-triangle"></i>
+                    </div>
+                    <h3>Bias in Training Data</h3>
+                    <p>AI models can inherit biases from their training data, potentially misjudging certain types of
+                        content or sources.</p>
+                </div>
+
+                <div class="problem-card glass-card">
+                    <div class="problem-icon">
+                        <i class="fas fa-language"></i>
+                    </div>
+                    <h3>Language Limitations</h3>
+                    <p>Khmer language nuances and context may not be fully understood by AI, leading to
+                        misinterpretation of satirical or cultural content.</p>
+                </div>
+
+                <div class="problem-card glass-card">
+                    <div class="problem-icon">
+                        <i class="fas fa-image"></i>
+                    </div>
+                    <h3>Deepfakes Evolution</h3>
+                    <p>AI-generated images and videos become more sophisticated, making detection increasingly
+                        challenging.</p>
+                </div>
+
+                <div class="problem-card glass-card">
+                    <div class="problem-icon">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <h3>Real-time Challenges</h3>
+                    <p>Breaking news may spread faster than AI can verify, leaving a window for misinformation to gain
+                        traction.</p>
+                </div>
+            </div>
+
+            <div class="solution-banner glass-card">
+                <div class="solution-content">
+                    <h3>Our Solution: Human + AI Collaboration</h3>
+                    <p>We combine AI detection with human fact-checkers and community reports to achieve higher accuracy
+                        and address edge cases that pure AI might miss.</p>
+                </div>
+                <div class="solution-graphic">
+                    <div class="collab-icons">
+                        <div class="icon-human"><i class="fas fa-user"></i></div>
+                        <div class="icon-plus"><i class="fas fa-plus"></i></div>
+                        <div class="icon-ai"><i class="fas fa-robot"></i></div>
+                        <div class="icon-equals"><i class="fas fa-equals"></i></div>
+                        <div class="icon-success"><i class="fas fa-shield-check"></i></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about-section">
+        <div class="container">
+            <div class="about-content">
+                <div class="about-text">
+                    <span class="section-badge">About TruthGuard</span>
+                    <h2 class="section-title">Protecting Cambodia's <span class="gradient-text">Information Space</span>
+                    </h2>
+                    <p>TruthGuard Cambodia is an AI-powered initiative dedicated to combating misinformation about
+                        Cambodia-Thailand relations and regional conflicts. We believe that accurate information is
+                        fundamental to peace and understanding between nations.</p>
+
+                    <div class="about-features">
+                        <div class="feature">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Advanced AI detection algorithms trained on regional news</span>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Collaboration with fact-checking organizations</span>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Community-driven reporting and verification</span>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Real-time monitoring of social media platforms</span>
+                        </div>
+                    </div>
+
+                    <a href="#verify" class="btn btn-primary btn-lg">
+                        <i class="fas fa-shield-halved"></i>
+                        Start Verifying
+                    </a>
+                </div>
+                <div class="about-visual">
+                    <div class="about-image-wrapper">
+                        <img src="https://images.unsplash.com/photo-1557804506-669a67965ba0?w=500&h=600&fit=crop"
+                            alt="Team collaboration">
+                        <div class="about-stats-card glass-card">
+                            <div class="stat-item">
+                                <i class="fas fa-users"></i>
+                                <div>
+                                    <span class="number">50K+</span>
+                                    <span class="label">Active Users</span>
+                                </div>
+                            </div>
+                            <div class="stat-item">
+                                <i class="fas fa-newspaper"></i>
+                                <div>
+                                    <span class="number">1M+</span>
+                                    <span class="label">Articles Analyzed</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <a href="#" class="footer-logo">
+                        <i class="fas fa-shield-halved"></i>
+                        <span>TruthGuard</span>
+                    </a>
+                    <p>Empowering Cambodians with AI-powered tools to identify and combat fake news about regional
+                        conflicts.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-telegram-plane"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="footer-links">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#news">Latest News</a></li>
+                        <li><a href="#verify">AI Verification</a></li>
+                        <li><a href="#report">Report Fake News</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>Resources</h4>
+                    <ul>
+                        <li><a href="#">How It Works</a></li>
+                        <li><a href="#">API Documentation</a></li>
+                        <li><a href="#">Media Literacy</a></li>
+                        <li><a href="#">Research Papers</a></li>
+                    </ul>
+                </div>
+                <div class="footer-newsletter">
+                    <h4>Stay Updated</h4>
+                    <p>Get weekly reports on fake news trends in Cambodia</p>
+                    <form class="newsletter-form">
+                        <input type="email" placeholder="Your email address">
+                        <button type="submit"><i class="fas fa-paper-plane"></i></button>
+                    </form>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 TruthGuard Cambodia. All rights reserved.</p>
+                <div class="footer-bottom-links">
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms of Service</a>
+                    <a href="#">Contact</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast">
+        <i class="fas fa-check-circle"></i>
+        <span id="toast-message">Success!</span>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
